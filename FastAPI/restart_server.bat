@@ -1,0 +1,6 @@
+@echo off
+echo Stopping all Python processes on port 8000...
+for /f "tokens=5" %%a in ('netstat -ano ^| find ":8000"') do taskkill /PID %%a /F
+echo Starting fresh Flask server...
+cd /d "c:\Users\taoda\OneDrive\Desktop\FastAPI"
+python main.py
